@@ -49,7 +49,7 @@ function streak(){let n=0,d=new Date();const h=new Set(D.days);if(!h.has(day(d))
 const stade=n=>n>=15?["🥇","Or"]:n>=5?["🥈","Argent"]:n>=1?["🥉","Bronze"]:["⭐","à débloquer"];
 const pct=i=>{const s=S[i][2];return Math.round(100*s.filter((_,b)=>D.m[i+"-"+b]).length/s.length)};
 function home(){const n=streak(),[b,bn]=stade(n);
-A.innerHTML=`<h1>${T}</h1>${hero()}${D.msg?`<p class="msg">💬 Message de ton parent : ${esc(D.msg)}</p>`:""}
+A.innerHTML=`<a class="opt" href="index.html" style="text-decoration:none;text-align:center">Choisir une autre classe</a><h1>${T}</h1>${hero()}${D.msg?`<p class="msg">💬 Message de ton parent : ${esc(D.msg)}</p>`:""}
 <div class="card"><div class="big">${b}</div><div><b>${n} jour${n>1?"s":""} de suite</b><br>Stade ${bn}. Argent à 5 jours, or à 15 jours.</div></div>
 <button class="go" onclick="seance()">Séance du jour (10 à 15 min)</button>
 <h2>Ou choisis une matière</h2><div class="grid">${S.map((s,i)=>`<button class="sub" onclick="seance(${i})"><span>${s[1]}</span><b>${s[0]}</b><i style="--p:${pct(i)}%"></i><small>${pct(i)} % réussi</small></button>`).join("")}</div>
